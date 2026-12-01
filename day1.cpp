@@ -1,6 +1,9 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+#include <map>
+#include <stack>
+#include <algorithm>
 
 
 int main() {
@@ -18,10 +21,34 @@ int main() {
         numbers.push_back(value);
     }
 
-    // Verify by printing the values
+
+    std::map<int, int> counts;
+
     for (int n : numbers) {
-        std::cout << n << '\n';
+        if (counts.count(n)) {
+            counts.at(n) += 1;
+        }
+        else
+            counts.insert( {n, 1} );
     }
+
+
+    std::vector<std::pair<int, int>> id_count(counts.begin(), counts.end());
+
+
+    std::sort(id_count.begin(), id_count.end(), [](const auto& a, const auto& b) {
+        return a.second < b.second;
+    });
+
+
+
+    int mul = 1;
+    int iters = 0;
+    for (auto it = id_count.begin(); iters < 3; ++it, ++iters) {   // id_count.rbegin() For largest
+        std::cout << (*it).first << "\n";
+        mul *= (*it).first;
+    }
+    std::cout << "ANSWER: " << mul << "\n";
 
     return 0;
 }
